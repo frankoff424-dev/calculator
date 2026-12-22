@@ -37,8 +37,9 @@ function operate(operator, num1, num2) {
 const display = document.querySelector("#display")
 const number = document.querySelectorAll(".number")
 
+//display change when number is pressed
 number.forEach(function (numberBtn) {
-    numberBtn.addEventListener("click",function (params) {
-        
+    numberBtn.addEventListener("click",function () {
+        display.textContent = numberBtn.textContent
     })
 });
