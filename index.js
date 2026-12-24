@@ -43,6 +43,7 @@ const number = document.querySelectorAll(".number")
 const operators = document.querySelectorAll(".operator")
 const equals = document.querySelector(".equals")
 const decimal = document.querySelector(".decimal")
+const clear = document.querySelector(".clear")
 // Store the values needed for calculations
 let firstNumber = null
 let operator = null
@@ -138,6 +139,16 @@ decimal.addEventListener("click", function () {
 
     }
 });
+
+//clear event
+clear.addEventListener("click", function () {
+    firstNumber = null
+    operator = null
+    secondNumber = null
+    result = null
+    display.textContent = "0"
+    calculationFinished = false
+})
 
 // Calculate and display the result when equals is clicked
 equals.addEventListener("click", function () {
