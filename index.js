@@ -212,7 +212,13 @@ function handleKeyboardInput(event) {
     if (event.key=== "=" || event.key=== "Enter") {
         equals.click()
     }
-
+ //backspace keypress
+ if (event.key=== "Backspace" ) {
+        backspace.click()
+    }
     
-
+//clear keypress
+ if (event.key=== "" ) {
+        clear.click()
+    }
 }
