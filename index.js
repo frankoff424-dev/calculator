@@ -156,13 +156,13 @@ clear.addEventListener("click", function () {
 })
 
 //backspace event
-backspace.addEventListener("click",function () {
-    
+backspace.addEventListener("click", function () {
+
     if (operator === null) {
-        display.textContent=(display.textContent).slice(0, -1)
+        display.textContent = (display.textContent).slice(0, -1)
         firstNumber = Number(display.textContent)
     } else {
-        display.textContent=(display.textContent).slice(0, -1)
+        display.textContent = (display.textContent).slice(0, -1)
         secondNumber = Number(display.textContent.slice((display.textContent.indexOf(operator) + 1)))
 
     }
@@ -182,3 +182,15 @@ equals.addEventListener("click", function () {
         return display.textContent
     }
 })
+
+document.addEventListener("keydown", function (event) {
+    handleKeyboardInput(event) 
+})
+
+function handleKeyboardInput(event) {
+    number.forEach(function (numberBtn) {
+        if (numberBtn.textContent === event.key) {
+            numberBtn.click()
+        }
+    })
+}
