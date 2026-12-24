@@ -1,3 +1,4 @@
+
 // Basic mathematical operations
 function add(num1, num2) {
     return num1 + num2
@@ -15,7 +16,7 @@ function divide(num1, num2) {
     return num1 / num2
 }
 
-// Calls the correct mathematical function based on the operator
+// Calls the correct mathematical function based on the selected operator
 function operate(operator, num1, num2) {
     let result
     if (operator === "+") {
@@ -36,48 +37,116 @@ function operate(operator, num1, num2) {
     return result
 }
 
-// Select calculator elements
+// Select calculator elements from the DOM
 const display = document.querySelector("#display")
 const number = document.querySelectorAll(".number")
 const operators = document.querySelectorAll(".operator")
 const equals = document.querySelector(".equals")
-
+const decimal = document.querySelector(".decimal")
 // Store the values needed for calculations
 let firstNumber = null
 let operator = null
 let secondNumber = null
 let result
+let calculationFinished = false
 
 // Update the display when a number button is clicked
 number.forEach(function (numberBtn) {
     numberBtn.addEventListener("click", function () {
-        if (display.textContent === "0") {
+
+        // Start a fresh calculation after a result is displayed
+        if (calculationFinished === true) {
+            display.textContent = numberBtn.textContent
+            calculationFinished = false
+
+            // Clear the previous calculation's stored values
+            firstNumber = null
+            operator = null
+            secondNumber = null
+        }
+        else if (display.textContent === "0") {
             display.textContent = numberBtn.textContent
         }
         else {
             display.textContent += numberBtn.textContent
         }
 
-        // Extract the second number after the selected operator
+        // Extract the second number from the display after the operator
         if (operator !== null) {
             secondNumber = Number(display.textContent.slice((display.textContent.indexOf(operator) + 1)))
         }
-
     })
 });
 
 // Store the first number and selected operator
 operators.forEach(function (operatorBtn) {
     operatorBtn.addEventListener("click", function () {
-        firstNumber = Number(display.textContent)
-        operator = operatorBtn.textContent
-        display.textContent += operator
+
+        // Continue calculating using the previous result
+        if (calculationFinished === true) {
+            firstNumber = result
+            secondNumber = null
+            operator = operatorBtn.textContent
+            calculationFinished = false
+
+            // Display the result followed by the new operator
+            display.textContent = firstNumber + operator
+        }
+
+        // Replace the previous operator if another operator is clicked consecutively
+        else if (display.textContent.endsWith(operator)) {
+            display.textContent = display.textContent.slice(0, -1)
+            operator = operatorBtn.textContent
+            display.textContent += operator
+        }
+
+        // Calculate the previous operation when a second number exists
+        else if (secondNumber !== null) {
+            result = operate(operator, firstNumber, secondNumber)
+
+            // Use the previous result as the first number of the next calculation
+            firstNumber = result
+            secondNumber = null
+            operator = operatorBtn.textContent
+
+            // Update the display with the result and new operator
+            display.textContent = firstNumber + operator
+        }
+        else {
+            // Store the first number and selected operator
+            firstNumber = Number(display.textContent)
+            operator = operatorBtn.textContent
+            display.textContent += operator
+        }
     })
+});
+
+
+//decimal event listener
+decimal.addEventListener("click", function () {
+    if (operator === null) {
+        //fisrt number
+        if (!display.textContent.includes(".")) {
+            display.textContent += "."
+        }
+
+    } else {
+        //second number
+        if (!(display.textContent.slice(display.textContent.indexOf(operator) + 1)).includes(".")) {
+            display.textContent += "."
+        }
+
+    }
 });
 
 // Calculate and display the result when equals is clicked
 equals.addEventListener("click", function () {
-    result = operate(operator, firstNumber, secondNumber)
-    display.textContent = result
-    return display.textContent
+
+    // Only calculate when a second number has been entered
+    if (secondNumber !== null) {
+        result = Number((operate(operator, firstNumber, secondNumber)).toFixed(2))
+        calculationFinished = true
+        display.textContent = result
+        return display.textContent
+    }
 })
