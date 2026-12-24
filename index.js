@@ -184,13 +184,27 @@ equals.addEventListener("click", function () {
 })
 
 document.addEventListener("keydown", function (event) {
-    handleKeyboardInput(event) 
+    handleKeyboardInput(event)
 })
 
 function handleKeyboardInput(event) {
+    //number keypress
     number.forEach(function (numberBtn) {
         if (numberBtn.textContent === event.key) {
             numberBtn.click()
         }
     })
+
+    operators.forEach(function (operatorBtn) {
+        if ((event.key === "+" || event.key === "-") && operatorBtn.textContent === event.key) {
+            operatorBtn.click()
+        }
+        else if (event.key === "*" && operatorBtn.textContent === "×") {
+            operatorBtn.click()
+        }
+        else if (event.key === "/" && operatorBtn.textContent === "÷") {
+            operatorBtn.click()
+        }
+    })
+
 }
