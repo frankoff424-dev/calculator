@@ -29,7 +29,11 @@ function operate(operator, num1, num2) {
         result = multiply(num1, num2)
     }
     else if (operator === "÷") {
-        result = divide(num1, num2)
+        if (num2 === 0) {
+            result = "Error 0 can't divide"
+        } else {
+            result = divide(num1, num2)
+        }
     }
     else {
         result = "Out of bounds"
@@ -155,7 +159,10 @@ equals.addEventListener("click", function () {
 
     // Only calculate when a second number has been entered
     if (secondNumber !== null) {
-        result = Number((operate(operator, firstNumber, secondNumber)).toFixed(2))
+        result = operate(operator, firstNumber, secondNumber)
+        if (typeof result === "number") {
+            result = Number(result.toFixed(2))
+        }
         calculationFinished = true
         display.textContent = result
         return display.textContent
