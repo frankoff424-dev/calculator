@@ -221,4 +221,9 @@ function handleKeyboardInput(event) {
     if (event.key === "Escape") {
         clear.click()
     }
+
+    //decimal keypress
+    if (event.key === ".") {
+        decimal.click()
+    }
 }
