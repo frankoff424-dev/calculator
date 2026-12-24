@@ -48,6 +48,7 @@ const operators = document.querySelectorAll(".operator")
 const equals = document.querySelector(".equals")
 const decimal = document.querySelector(".decimal")
 const clear = document.querySelector(".clear")
+const backspace = document.querySelector(".backspace")
 // Store the values needed for calculations
 let firstNumber = null
 let operator = null
@@ -152,6 +153,19 @@ clear.addEventListener("click", function () {
     result = null
     display.textContent = "0"
     calculationFinished = false
+})
+
+//backspace event
+backspace.addEventListener("click",function () {
+    
+    if (operator === null) {
+        display.textContent=(display.textContent).slice(0, -1)
+        firstNumber = Number(display.textContent)
+    } else {
+        display.textContent=(display.textContent).slice(0, -1)
+        secondNumber = Number(display.textContent.slice((display.textContent.indexOf(operator) + 1)))
+
+    }
 })
 
 // Calculate and display the result when equals is clicked
