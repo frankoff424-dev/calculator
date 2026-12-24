@@ -195,6 +195,7 @@ function handleKeyboardInput(event) {
         }
     })
 
+    //operators keypress
     operators.forEach(function (operatorBtn) {
         if ((event.key === "+" || event.key === "-") && operatorBtn.textContent === event.key) {
             operatorBtn.click()
@@ -206,5 +207,12 @@ function handleKeyboardInput(event) {
             operatorBtn.click()
         }
     })
+
+    //equals keypress
+    if (event.key=== "=" || event.key=== "Enter") {
+        equals.click()
+    }
+
+    
 
 }
