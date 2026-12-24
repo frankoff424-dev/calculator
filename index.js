@@ -209,16 +209,16 @@ function handleKeyboardInput(event) {
     })
 
     //equals keypress
-    if (event.key=== "=" || event.key=== "Enter") {
+    if (event.key === "=" || event.key === "Enter") {
         equals.click()
     }
- //backspace keypress
- if (event.key=== "Backspace" ) {
+    //backspace keypress
+    if (event.key === "Backspace") {
         backspace.click()
     }
-    
-//clear keypress
- if (event.key=== "" ) {
+
+    //clear keypress
+    if (event.key === "Escape") {
         clear.click()
     }
 }
